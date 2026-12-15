@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CLEORA</string>
+    <string name="app_tagline">Your Storage. Under Control.</string>
+    <string name="time_just_now">just now</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_clean">Clean</string>
+    <string name="nav_swipe">SwipeClean</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Storage categories -->
+    <string name="category_images">Images</string>
+    <string name="category_videos">Videos</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_documents">Documents</string>
+    <string name="category_apps">Apps</string>
+    <string name="category_downloads">Downloads</string>
+    <string name="category_other">Other files</string>
+    <string name="category_system">System &amp; other</string>
+
+    <!-- File types -->
+    <string name="filetype_image">Image</string>
+    <string name="filetype_video">Video</string>
+    <string name="filetype_audio">Audio</string>
+    <string name="filetype_document">Document</string>
+    <string name="filetype_pdf">PDF</string>
+    <string name="filetype_archive">Archive</string>
+    <string name="filetype_apk">APK</string>
+    <string name="filetype_other">Other</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_move_to_trash">Move to trash</string>
+    <string name="action_delete_permanently">Delete permanently</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_open">Open</string>
+    <string name="action_open_with">Open with…</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_scan">Scan storage</string>
+    <string name="action_cancel_scan">Stop scan</string>
+    <string name="action_keep">Keep</string>
+    <string name="action_review">Review</string>
+    <string name="action_grant_access">Grant access</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_sort">Sort</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_selected">Selected</string>
+    <string name="a11y_not_selected">Not selected</string>
+
+    <!-- Errors -->
+    <string name="error_no_app_to_open">No app on this device can open this file.</string>
+
+    <!-- Selection -->
+    <plurals name="selected_count">
+        <item quantity="one">%s selected</item>
+        <item quantity="other">%s selected</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%s item</item>
+        <item quantity="other">%s items</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%s photo</item>
+        <item quantity="other">%s photos</item>
+    </plurals>
+
+    <!-- Deletion -->
+    <plurals name="delete_confirm_title_trash">
+        <item quantity="one">Move %s item to trash?</item>
+        <item quantity="other">Move %s items to trash?</item>
+    </plurals>
+    <plurals name="delete_confirm_title_permanent">
+        <item quantity="one">Delete %s item?</item>
+        <item quantity="other">Delete %s items?</item>
+    </plurals>
+    <string name="delete_confirm_size">%s selected</string>
+    <string name="delete_confirm_body_trash">Photos and videos go to the system trash, where you can restore them for 30 days. Android will ask you to confirm.</string>
+    <string name="delete_confirm_body_permanent">This can\'t be undone. Android may ask you to confirm.</string>
+    <plurals name="delete_confirm_files_permanent">
+        <item quantity="one">%s file can\'t go to the trash and will be deleted permanently.</item>
+        <item quantity="other">%s files can\'t go to the trash and will be deleted permanently.</item>
+    </plurals>
+    <string name="delete_waiting_for_approval">Waiting for your confirmation…</string>
+    <string name="delete_working">Cleaning up…</string>
+    <plurals name="delete_result_deleted">
+        <item quantity="one">%s item deleted</item>
+        <item quantity="other">%s items deleted</item>
+    </plurals>
+    <plurals name="delete_result_trashed">
+        <item quantity="one">%s item moved to trash</item>
+        <item quantity="other">%s items moved to trash</item>
+    </plurals>
+    <string name="delete_result_freed">You freed %s.</string>
+    <string name="delete_result_trash_note">%s will be freed when the trash is emptied (automatically after 30 days).</string>
+    <string name="delete_result_nothing">Nothing was deleted</string>
+    <plurals name="delete_result_declined">
+        <item quantity="one">You kept %s item.</item>
+        <item quantity="other">You kept %s items.</item>
+    </plurals>
+    <plurals name="delete_result_failed">
+        <item quantity="one">%s item couldn\'t be deleted</item>
+        <item quantity="other">%s items couldn\'t be deleted</item>
+    </plurals>
+</resources>

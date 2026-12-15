@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Use wallpaper colours</string>
+    <string name="settings_dynamic_color_body">Replace CLEORA\'s accent with colours from your wallpaper.</string>
+
+    <string name="settings_group_cleaning">Cleaning</string>
+    <string name="settings_delete_mode">When you delete</string>
+    <string name="settings_delete_mode_trash">Move to trash</string>
+    <string name="settings_delete_mode_permanent">Delete permanently</string>
+    <string name="settings_delete_mode_trash_body">Photos and videos stay restorable for 30 days. Space is freed when the trash empties.</string>
+    <string name="settings_delete_mode_permanent_body">Files are removed straight away and space is freed immediately. This can\'t be undone.</string>
+    <string name="settings_delete_mode_legacy">Android 10 has no system trash, so deleted files are removed permanently.</string>
+    <string name="settings_haptics">SwipeClean haptics</string>
+    <string name="settings_haptics_body">A subtle vibration when you swipe past the decision point.</string>
+
+    <string name="settings_group_detection">Detection</string>
+    <string name="settings_large_video">Large videos start at</string>
+    <string name="settings_large_image">Large images start at</string>
+    <string name="settings_large_file">Large files start at</string>
+    <string name="settings_old_screenshots">Old screenshots</string>
+    <string name="settings_old_screenshots_body">Screenshots older than this are suggested in Smart Cleanup.</string>
+    <plurals name="settings_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="settings_similar_sensitivity">Similar photo sensitivity</string>
+    <string name="settings_similar_sensitivity_body">Strict finds near-identical shots only; relaxed also groups looser look-alikes.</string>
+    <string name="settings_similar_strict">Strict</string>
+    <string name="settings_similar_balanced">Balanced</string>
+    <string name="settings_similar_relaxed">Relaxed</string>
+    <string name="settings_duplicate_videos">Find duplicate videos too</string>
+    <string name="settings_duplicate_videos_body">Hashing large videos takes longer on the first scan.</string>
+    <string name="settings_duplicate_min">Ignore duplicates smaller than</string>
+    <string name="settings_duplicate_min_body">Skips tiny files such as stickers and thumbnails.</string>
+    <string name="settings_hidden_files">Include hidden files</string>
+    <string name="settings_hidden_files_body">Also scan folders and files that start with a dot.</string>
+
+    <string name="settings_group_exclusions">Exclusions</string>
+    <string name="settings_exclusions">Excluded folders &amp; types</string>
+    <string name="settings_exclusions_summary">%1$s · %2$s</string>
+    <plurals name="settings_folders">
+        <item quantity="one">%s folder</item>
+        <item quantity="other">%s folders</item>
+    </plurals>
+    <plurals name="settings_types">
+        <item quantity="one">%s file type</item>
+        <item quantity="other">%s file types</item>
+    </plurals>
+
+    <string name="settings_group_access">Access &amp; permissions</string>
+    <string name="settings_access_media">Photos &amp; videos</string>
+    <string name="settings_access_media_body">Needed to measure storage and find duplicates.</string>
+    <string name="settings_access_audio">Music &amp; audio</string>
+    <string name="settings_access_all_files">All files access</string>
+    <string name="settings_access_all_files_body">Optional. Finds large documents, archives and APKs.</string>
+    <string name="settings_access_usage">Usage access</string>
+    <string name="settings_access_usage_body">Optional. Lets CLEORA measure how much space apps use.</string>
+    <string name="settings_access_folders">Folders you added</string>
+    <string name="settings_access_on">On</string>
+    <string name="settings_access_off">Off</string>
+    <string name="settings_access_limited">Limited</string>
+
+    <string name="settings_group_data">Data</string>
+    <string name="settings_rescan">Rescan now</string>
+    <string name="settings_rescan_body">Refresh the index and look for new duplicates.</string>
+    <string name="settings_history">Scan &amp; cleanup history</string>
+    <string name="settings_history_body">See past scans and what you cleaned.</string>
+    <string name="settings_clear_index">Clear scan index</string>
+    <string name="settings_clear_index_body">Removes CLEORA\'s index and cached fingerprints. Your files are not touched.</string>
+    <string name="settings_clear_index_confirm_title">Clear the scan index?</string>
+    <string name="settings_clear_index_confirm_body">CLEORA forgets what it indexed and rebuilds everything on the next scan. No photos or files are deleted. SwipeClean decisions are reset.</string>
+    <string name="settings_clear_index_action">Clear index</string>
+
+    <string name="settings_group_about">About</string>
+    <string name="settings_about">About CLEORA</string>
+    <string name="settings_version">Version %s</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_body">No internet access · No ads · No trackers. Everything stays on your phone.</string>
+
+    <string name="exclusions_info">Excluded folders and file types are skipped by cleaning suggestions, duplicate and similar detection, and SwipeClean. Storage totals still count them.</string>
+    <string name="exclusions_folders">Folders</string>
+    <string name="exclusions_folders_empty">No folders excluded.</string>
+    <string name="exclusions_pick_folder">Pick a folder</string>
+    <string name="exclusions_type_path">Type a path</string>
+    <string name="exclusions_remove">Remove %s</string>
+    <string name="exclusions_types">File types</string>
+    <string name="exclusions_types_empty">No file types excluded.</string>
+    <string name="exclusions_add_type_hint">Extension, e.g. pdf</string>
+
+    <string name="history_title">History</string>
+    <string name="history_freed">Freed with CLEORA</string>
+    <string name="history_scans">Scans</string>
+    <string name="history_cleanups">Cleanups</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_body">Removes the scan and cleanup history and the storage trend. Your files are not affected.</string>
+    <string name="history_scans_empty_title">No scans yet</string>
+    <string name="history_scans_empty_body">Run a scan from Home and it will show up here.</string>
+    <string name="history_cleanups_empty_title">Nothing cleaned yet</string>
+    <string name="history_cleanups_empty_body">Everything you delete with CLEORA is listed here.</string>
+    <string name="history_scan_summary">%1$s items · %2$s duplicate groups · %3$s recoverable · took %4$s</string>
+    <string name="history_auto">Auto</string>
+    <plurals name="history_deleted">
+        <item quantity="one">%s item</item>
+        <item quantity="other">%s items</item>
+    </plurals>
+    <plurals name="history_failed">
+        <item quantity="one">%s failed</item>
+        <item quantity="other">%s failed</item>
+    </plurals>
+    <string name="history_to_trash">moved to trash</string>
+    <string name="history_freed_value">%s freed</string>
+    <string name="source_duplicates">Duplicate photos</string>
+    <string name="source_similar">Similar photos</string>
+    <string name="source_large_videos">Large videos</string>
+    <string name="source_screenshots">Screenshots</string>
+    <string name="source_large_images">Large images</string>
+    <string name="source_large_files">Large files</string>
+    <string name="source_messaging">WhatsApp &amp; junk</string>
+    <string name="source_smart_cleanup">Smart Cleanup</string>
+    <string name="source_swipeclean">SwipeClean</string>
+    <string name="source_files_browser">File browser</string>
+    <string name="source_viewer">Viewer</string>
+    <string name="source_other">Cleanup</string>
+
+    <string name="about_privacy_title">Private by design</string>
+    <string name="about_privacy_body">CLEORA has no internet permission, so it physically cannot upload anything. All scanning, hashing and similarity analysis happens on this phone. No ads, no analytics, no trackers. Deletions always go through your confirmation and Android\'s own consent dialog.</string>
+    <string name="about_how_title">How CLEORA works</string>
+    <string name="about_how_body">Duplicates are byte-identical files, matched by size, a quick fingerprint and a full SHA-256 hash. Similar photos are compared with a perceptual hash of a small thumbnail, so edited versions and burst shots are grouped without confusing them with exact copies. Results are cached, so rescans only analyse new or changed files.</string>
+    <string name="about_licenses_title">Open-source licences</string>
+    <string name="about_licenses_body">Manrope typeface: SIL Open Font License 1.1. Material Symbols: Apache License 2.0. Kotlin, AndroidX, Jetpack Compose, Room, DataStore, Hilt/Dagger and Coil: Apache License 2.0.</string>
+</resources>

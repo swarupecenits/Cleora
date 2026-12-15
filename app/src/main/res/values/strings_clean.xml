@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Clean hub -->
+    <string name="clean_hub_title">Clean</string>
+    <string name="clean_hub_subtitle">Free up space safely. You review everything before it\'s deleted.</string>
+    <string name="clean_hub_smart_label">Smart Cleanup</string>
+    <string name="clean_hub_smart_caption">Safe to free now</string>
+    <string name="clean_hub_smart_body">Duplicate copies, old screenshots and expired statuses, ready for your review.</string>
+    <string name="clean_hub_smart_nothing">Nothing obvious to clean right now</string>
+    <string name="clean_hub_smart_nothing_body">Open Smart Cleanup to look through suggestions worth a review.</string>
+    <string name="clean_hub_smart_checking">Checking what\'s safe to clean…</string>
+    <string name="clean_hub_smart_action">Review &amp; clean</string>
+    <plurals name="clean_hub_smart_review_more">
+        <item quantity="one">+ %1$s more to review (%2$s)</item>
+        <item quantity="other">+ %1$s more to review (%2$s)</item>
+    </plurals>
+    <string name="clean_hub_section_media">Photos &amp; videos</string>
+    <string name="clean_hub_section_files">Files &amp; messaging</string>
+    <string name="clean_hub_duplicates">Duplicate photos</string>
+    <string name="clean_hub_similar">Similar photos</string>
+    <string name="clean_hub_large_videos">Large videos</string>
+    <string name="clean_hub_screenshots">Screenshots</string>
+    <string name="clean_hub_large_images">Large images</string>
+    <string name="clean_hub_large_files">Large files</string>
+    <string name="clean_hub_messaging">WhatsApp &amp; junk</string>
+    <string name="clean_hub_stat_loading">Checking…</string>
+    <plurals name="clean_hub_groups_stat">
+        <item quantity="one">%1$s group · %2$s to free</item>
+        <item quantity="other">%1$s groups · %2$s to free</item>
+    </plurals>
+    <string name="clean_hub_duplicates_none">No exact duplicates found</string>
+    <string name="clean_hub_similar_none">No look-alike shots found</string>
+    <plurals name="clean_hub_videos_stat">
+        <item quantity="one">%1$s video over %2$s · %3$s</item>
+        <item quantity="other">%1$s videos over %2$s · %3$s</item>
+    </plurals>
+    <string name="clean_hub_videos_none">No videos over %s</string>
+    <plurals name="clean_hub_screenshots_stat">
+        <item quantity="one">%1$s screenshot · %2$s</item>
+        <item quantity="other">%1$s screenshots · %2$s</item>
+    </plurals>
+    <string name="clean_hub_screenshots_none">No screenshots</string>
+    <plurals name="clean_hub_images_stat">
+        <item quantity="one">%1$s image over %2$s · %3$s</item>
+        <item quantity="other">%1$s images over %2$s · %3$s</item>
+    </plurals>
+    <string name="clean_hub_images_none">No images over %s</string>
+    <plurals name="clean_hub_files_stat">
+        <item quantity="one">%1$s file over %2$s · %3$s</item>
+        <item quantity="other">%1$s files over %2$s · %3$s</item>
+    </plurals>
+    <string name="clean_hub_files_none">No files over %s</string>
+    <plurals name="clean_hub_messaging_stat">
+        <item quantity="one">%1$s file · %2$s</item>
+        <item quantity="other">%1$s files · %2$s</item>
+    </plurals>
+    <string name="clean_hub_messaging_none">No messaging media found</string>
+    <string name="clean_hub_scan_title">Scan your storage first</string>
+    <string name="clean_hub_scan_body">One scan lets CLEORA find duplicates, similar shots and large files. Everything stays on this phone.</string>
+    <string name="clean_hub_scan_percent">%1$d%%</string>
+    <string name="clean_hub_permission_title">Allow photo &amp; video access</string>
+    <string name="clean_hub_permission_body">CLEORA needs access to your photos and videos to find what you can clean. Nothing leaves your phone.</string>
+    <string name="clean_hub_partial_title">Limited photo access</string>
+    <string name="clean_hub_partial_body">You shared only some photos and videos, so results cover just those items.</string>
+    <string name="clean_hub_partial_action">Allow all</string>
+
+    <!-- Duplicates -->
+    <string name="clean_dup_title">Duplicates</string>
+    <string name="clean_dup_subtitle">Exact copies, matched by content</string>
+    <string name="clean_dup_savings_caption">Potential savings if you keep one of each</string>
+    <string name="clean_dup_stat_groups">Groups</string>
+    <string name="clean_dup_stat_copies">Duplicate copies</string>
+    <string name="clean_dup_sort_space">Most space</string>
+    <string name="clean_dup_sort_copies">Most copies</string>
+    <string name="clean_dup_sort_newest">Newest</string>
+    <plurals name="clean_dup_group_title">
+        <item quantity="one">%1$s copy · %2$s each</item>
+        <item quantity="other">%1$s copies · %2$s each</item>
+    </plurals>
+    <string name="clean_dup_group_reclaim">%s can be freed</string>
+    <string name="clean_dup_keep_one">Keep one, select the rest</string>
+    <string name="clean_dup_keep_badge">Keep</string>
+    <string name="clean_dup_select_all">Select all duplicates (keep one each)</string>
+    <string name="clean_dup_clear">Clear selection</string>
+    <string name="clean_dup_warning_title">No copy would be left</string>
+    <plurals name="clean_dup_warning">
+        <item quantity="one">You selected every copy in %s group. That photo or video would be gone entirely.</item>
+        <item quantity="other">You selected every copy in %s groups. Those photos and videos would be gone entirely.</item>
+    </plurals>
+    <string name="clean_dup_warning_fix">Keep one each</string>
+    <string name="clean_dup_confirm_title">Delete every copy?</string>
+    <plurals name="clean_dup_confirm_body">
+        <item quantity="one">Your selection includes all copies of %s photo or video. Deleting them removes it from your phone entirely.</item>
+        <item quantity="other">Your selection includes all copies of %s photos or videos. Deleting them removes them from your phone entirely.</item>
+    </plurals>
+    <string name="clean_dup_confirm_keep">Keep one of each</string>
+    <string name="clean_dup_confirm_anyway">Delete all copies</string>
+    <string name="clean_dup_loading">Looking for exact duplicates…</string>
+    <string name="clean_dup_empty_title">No duplicates</string>
+    <string name="clean_dup_empty_body">None of your photos or videos have exact copies. Run a new scan after you add more.</string>
+
+    <!-- Similar photos -->
+    <string name="clean_sim_title">Similar photos</string>
+    <string name="clean_sim_subtitle">Look-alikes, not exact copies</string>
+    <string name="clean_sim_explainer">Shots that look nearly the same, like bursts and retakes. Unlike duplicates they aren\'t identical files, so you decide which ones to keep.</string>
+    <string name="clean_sim_sensitivity">Sensitivity</string>
+    <string name="clean_sim_strict">Strict</string>
+    <string name="clean_sim_balanced">Balanced</string>
+    <string name="clean_sim_relaxed">Relaxed</string>
+    <string name="clean_sim_updating">Updating results…</string>
+    <string name="clean_sim_savings_caption">Could be freed if you keep the best of each</string>
+    <string name="clean_sim_stat_groups">Groups</string>
+    <string name="clean_sim_stat_photos">Photos</string>
+    <plurals name="clean_sim_group_title">
+        <item quantity="one">%s similar photo</item>
+        <item quantity="other">%s similar photos</item>
+    </plurals>
+    <string name="clean_sim_group_reclaim">%s can be freed</string>
+    <string name="clean_sim_burst">Burst</string>
+    <string name="clean_sim_best">Best</string>
+    <string name="clean_sim_percent">%1$d%%</string>
+    <string name="clean_sim_keep_best">Keep best, select others</string>
+    <string name="clean_sim_select_all">Select all but the best of each</string>
+    <string name="clean_sim_clear">Clear selection</string>
+    <plurals name="clean_sim_warning">
+        <item quantity="one">You selected every photo in %s group, so none of that moment would be kept.</item>
+        <item quantity="other">You selected every photo in %s groups, so none of those moments would be kept.</item>
+    </plurals>
+    <string name="clean_sim_loading">Comparing your photos… The first time can take a moment.</string>
+    <string name="clean_sim_empty_title">No similar photos</string>
+    <string name="clean_sim_empty_body">No look-alike shots at this sensitivity. Try Relaxed to find more.</string>
+    <string name="clean_sim_empty_body_relaxed">No look-alike shots found, even at the most relaxed sensitivity.</string>
+    <string name="clean_sim_try_relaxed">Try Relaxed</string>
+
+    <!-- Smart Cleanup -->
+    <string name="clean_smart_title">Smart Cleanup</string>
+    <string name="clean_smart_subtitle">Suggestions for you to review</string>
+    <string name="clean_smart_note">Smart Cleanup only recommends. Nothing is deleted until you review and confirm.</string>
+    <string name="clean_smart_section_safe">Safe to clean</string>
+    <string name="clean_smart_section_safe_hint">Pre-selected. Very likely not needed.</string>
+    <string name="clean_smart_section_review">Worth a look</string>
+    <string name="clean_smart_section_review_hint">Not selected. Check these before cleaning.</string>
+    <string name="clean_smart_safe">Safe to clean</string>
+    <string name="clean_smart_review">Review</string>
+    <plurals name="clean_smart_count">
+        <item quantity="one">%1$s item · %2$s</item>
+        <item quantity="other">%1$s items · %2$s</item>
+    </plurals>
+    <string name="clean_smart_more">+%s</string>
+    <string name="clean_smart_review_items">Review items</string>
+    <string name="clean_smart_sheet_selection">%1$s of %2$s selected · %3$s</string>
+    <string name="clean_smart_select_none">Select none</string>
+    <string name="clean_smart_sheet_loading">Loading items…</string>
+    <string name="clean_smart_clean">Clean %s</string>
+    <string name="clean_smart_clean_none">Clean</string>
+    <string name="clean_smart_nothing_selected">Select a suggestion to clean</string>
+    <string name="clean_smart_bar_note">You\'ll confirm before anything is deleted</string>
+    <string name="clean_smart_loading">Finding what\'s safe to clean…</string>
+    <string name="clean_smart_empty_title">All tidy</string>
+    <string name="clean_smart_empty_body">Nothing to recommend right now. New suggestions appear after your next scan.</string>
+
+    <string name="clean_smart_type_duplicates">Duplicate copies</string>
+    <string name="clean_smart_reason_duplicates">Exact copies of photos and videos. One copy of each is always kept.</string>
+    <string name="clean_smart_type_old_screenshots">Old screenshots</string>
+    <plurals name="clean_smart_reason_old_screenshots">
+        <item quantity="one">Screenshots older than %s day. Usually taken to remember something just once.</item>
+        <item quantity="other">Screenshots older than %s days. Usually taken to remember something just once.</item>
+    </plurals>
+    <string name="clean_smart_type_statuses">Messaging statuses</string>
+    <string name="clean_smart_reason_statuses">Status photos and videos your messaging apps saved automatically.</string>
+    <string name="clean_smart_type_installers">Installer files</string>
+    <string name="clean_smart_reason_installers">APK files you no longer need once an app is installed.</string>
+    <string name="clean_smart_type_sent">Sent media copies</string>
+    <string name="clean_smart_reason_sent">Copies messaging apps keep of photos and videos you sent.</string>
+    <string name="clean_smart_type_similar">Similar photos</string>
+    <string name="clean_smart_reason_similar">Near-identical shots. The best photo of each set is kept.</string>
+    <string name="clean_smart_type_large_videos">Large old videos</string>
+    <string name="clean_smart_reason_large_videos">Videos over %s recorded more than a year ago.</string>
+    <string name="clean_smart_type_downloads">Old downloads</string>
+    <string name="clean_smart_reason_downloads">Files in your Download folder untouched for over 90 days.</string>
+</resources>

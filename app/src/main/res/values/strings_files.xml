@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_title">Files</string>
+    <string name="files_subtitle">%1$s used of %2$s</string>
+    <string name="files_full_on_title">Full file analysis is on</string>
+    <string name="files_full_on_body">CLEORA can measure documents, archives and installers across shared storage. Android still keeps other apps\' private data off limits.</string>
+    <string name="files_full_off_title">Analyse every file</string>
+    <string name="files_full_off_body">By default Android only shares photos, videos and audio. Allow “All files access” so CLEORA can find large documents, archives, APKs and downloads. Nothing ever leaves your phone.</string>
+    <string name="files_enable_all">Allow all files access</string>
+    <string name="files_add_folder">Add a folder instead</string>
+    <string name="files_add_folder_hint">Pick a specific folder, such as Documents or a Download sub-folder. Android doesn\'t allow picking the Download folder itself.</string>
+    <string name="files_browse">Browse storage</string>
+    <string name="files_grants_title">Folders you added</string>
+    <string name="files_grants_subtitle">CLEORA can read and clean only these folders.</string>
+    <string name="files_add_short">Add</string>
+    <string name="files_remove_grant">Remove access to %s</string>
+    <string name="files_by_type">Browse by type</string>
+    <string name="files_needs_access">Needs access</string>
+    <string name="files_largest">Largest files</string>
+    <string name="files_largest_empty">No large files found yet. Run a scan to look again.</string>
+    <string name="files_see_all">See all</string>
+    <string name="files_recent">Recently added</string>
+    <string name="files_recent_empty">Nothing indexed yet.</string>
+    <string name="files_loading">Loading…</string>
+    <string name="files_internal_storage">Internal storage</string>
+    <string name="files_sort_name">Name</string>
+    <string name="files_sort_size">Size</string>
+    <string name="files_sort_date">Date modified</string>
+    <string name="files_browser_no_access_title">All files access needed</string>
+    <string name="files_browser_no_access_body">Browsing folders needs “All files access”. You can allow it in system settings and come back.</string>
+    <string name="files_folder_empty_title">This folder is empty</string>
+    <string name="files_folder_empty_body">There\'s nothing here, or only hidden files.</string>
+</resources>

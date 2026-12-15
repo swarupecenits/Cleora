@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SwipeClean home -->
+    <string name="swipe_title">SwipeClean</string>
+    <string name="swipe_subtitle">Review your gallery one photo at a time</string>
+    <string name="swipe_hero_title">Decide in a swipe</string>
+    <string name="swipe_hero_body">Swipe left to mark a photo for deletion, right to keep it. Nothing is deleted until you review your picks and confirm.</string>
+    <string name="swipe_hero_left">Left to mark</string>
+    <string name="swipe_hero_right">Right to keep</string>
+    <string name="swipe_hero_review">Review, then delete</string>
+
+    <string name="swipe_permission_title">Allow photo access</string>
+    <string name="swipe_permission_body">SwipeClean needs your photos and videos to show them here. Everything stays on this phone.</string>
+    <string name="swipe_partial_title">You shared only some photos</string>
+    <string name="swipe_partial_body">SwipeClean can show only the photos and videos you picked. Select more, or allow access to all of them.</string>
+    <string name="swipe_partial_action">Select more</string>
+    <string name="swipe_index_empty_title">Your gallery isn\'t indexed yet</string>
+    <string name="swipe_index_empty_body">Run a quick scan so SwipeClean knows which photos to show.</string>
+    <string name="swipe_index_scan">Scan now</string>
+    <string name="swipe_indexing">Indexing your gallery… The counts below update as photos are found.</string>
+
+    <string name="swipe_continue_title">Continue where you left off</string>
+    <string name="swipe_session_updated">Last reviewed %s</string>
+    <string name="swipe_session_progress">%1$s of %2$s reviewed</string>
+    <plurals name="swipe_session_kept">
+        <item quantity="one">%s kept</item>
+        <item quantity="other">%s kept</item>
+    </plurals>
+    <plurals name="swipe_session_marked">
+        <item quantity="one">%s marked</item>
+        <item quantity="other">%s marked</item>
+    </plurals>
+    <string name="swipe_session_savings">%s potential savings</string>
+    <string name="swipe_percent">%d%%</string>
+    <string name="swipe_resume">Resume</string>
+    <string name="swipe_review_marked">Review marked</string>
+    <string name="swipe_discard">Discard session</string>
+    <string name="swipe_discard_title">Discard this session?</string>
+    <plurals name="swipe_discard_body">
+        <item quantity="one">Your %s decision will be forgotten. No photos or videos are deleted.</item>
+        <item quantity="other">Your %s decisions will be forgotten. No photos or videos are deleted.</item>
+    </plurals>
+    <string name="swipe_discard_confirm">Discard</string>
+
+    <string name="swipe_start_title">Start a session</string>
+    <string name="swipe_start_subtitle">Choose what to review. You can stop at any time and pick up where you left off.</string>
+    <string name="swipe_videos_header">Videos have their own review mode</string>
+    <string name="swipe_start_empty">Nothing to review</string>
+    <plurals name="swipe_start_photos">
+        <item quantity="one">Review %s photo</item>
+        <item quantity="other">Review %s photos</item>
+    </plurals>
+    <plurals name="swipe_start_videos">
+        <item quantity="one">Review %s video</item>
+        <item quantity="other">Review %s videos</item>
+    </plurals>
+    <plurals name="swipe_video_count">
+        <item quantity="one">%s video</item>
+        <item quantity="other">%s videos</item>
+    </plurals>
+
+    <string name="swipe_filter_all">All photos</string>
+    <string name="swipe_filter_oldest">Oldest first</string>
+    <string name="swipe_filter_newest">Newest first</string>
+    <string name="swipe_filter_largest">Largest first</string>
+    <string name="swipe_filter_smallest">Smallest first</string>
+    <string name="swipe_filter_screenshots">Screenshots only</string>
+    <string name="swipe_filter_camera">Camera photos only</string>
+    <string name="swipe_filter_downloads">Downloads</string>
+    <string name="swipe_filter_whatsapp">WhatsApp images</string>
+    <string name="swipe_filter_videos">Videos</string>
+
+    <string name="swipe_completed_title">Completed</string>
+    <string name="swipe_show_all">Show all</string>
+    <string name="swipe_show_less">Show less</string>
+    <plurals name="swipe_completed_reviewed">
+        <item quantity="one">%s reviewed</item>
+        <item quantity="other">%s reviewed</item>
+    </plurals>
+    <plurals name="swipe_completed_marked">
+        <item quantity="one">%1$s marked (%2$s)</item>
+        <item quantity="other">%1$s marked (%2$s)</item>
+    </plurals>
+    <string name="swipe_remove_session">Remove session</string>
+
+    <!-- Session -->
+    <string name="swipe_position">%1$s of %2$s</string>
+    <plurals name="swipe_position_done">
+        <item quantity="one">%s reviewed</item>
+        <item quantity="other">%s reviewed</item>
+    </plurals>
+    <plurals name="swipe_review_button_a11y">
+        <item quantity="one">Review %s item marked for deletion</item>
+        <item quantity="other">Review %s items marked for deletion</item>
+    </plurals>
+    <string name="swipe_stamp_keep">KEEP</string>
+    <string name="swipe_stamp_delete">DELETE</string>
+    <string name="swipe_action_delete">Mark for deletion</string>
+    <string name="swipe_action_undo">Undo</string>
+    <string name="swipe_action_info">Details</string>
+    <string name="swipe_open_full_screen">Open full screen</string>
+    <string name="swipe_play_video">Play video</string>
+    <string name="swipe_unavailable_title">Unavailable</string>
+    <string name="swipe_unavailable_body">This file can\'t be opened. It may have been moved or deleted.</string>
+    <string name="swipe_skip">Skip</string>
+    <string name="swipe_loading">Getting your photos ready…</string>
+    <string name="swipe_missing_title">Session not found</string>
+    <string name="swipe_missing_body">It may have been discarded. Start a new session from SwipeClean.</string>
+    <string name="swipe_done_title">Session complete</string>
+    <plurals name="swipe_done_body_photos">
+        <item quantity="one">You reviewed %s photo.</item>
+        <item quantity="other">You reviewed %s photos.</item>
+    </plurals>
+    <plurals name="swipe_done_body_videos">
+        <item quantity="one">You reviewed %s video.</item>
+        <item quantity="other">You reviewed %s videos.</item>
+    </plurals>
+    <string name="swipe_done_nothing_marked">Nothing is marked for deletion.</string>
+    <plurals name="swipe_done_review">
+        <item quantity="one">Review %s marked item</item>
+        <item quantity="other">Review %s marked items</item>
+    </plurals>
+    <string name="swipe_undo_last">Undo last decision</string>
+    <string name="swipe_label_reviewed">Reviewed</string>
+    <string name="swipe_label_kept">Kept</string>
+    <string name="swipe_label_marked">Marked</string>
+    <string name="swipe_label_savings">Potential savings</string>
+
+    <!-- Review -->
+    <string name="swipe_review_title">Review marked</string>
+    <plurals name="swipe_review_caption_photos">
+        <item quantity="one">photo marked for deletion</item>
+        <item quantity="other">photos marked for deletion</item>
+    </plurals>
+    <plurals name="swipe_review_caption_videos">
+        <item quantity="one">video marked for deletion</item>
+        <item quantity="other">videos marked for deletion</item>
+    </plurals>
+    <string name="swipe_review_recoverable">%s can be freed</string>
+    <string name="swipe_review_hint">Everything is selected. Tap a circle to leave an item out, or tap a photo to preview it.</string>
+    <string name="swipe_review_keep_selected">Keep selected</string>
+    <string name="swipe_review_delete_selected">Delete selected</string>
+    <string name="swipe_review_empty_title">Nothing left to review</string>
+    <string name="swipe_review_empty_body">Photos you swipe left on wait here until you delete them or decide to keep them.</string>
+    <plurals name="swipe_review_kept">
+        <item quantity="one">%s item moved back to keep</item>
+        <item quantity="other">%s items moved back to keep</item>
+    </plurals>
+</resources>

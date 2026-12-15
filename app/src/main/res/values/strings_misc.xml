@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onboarding -->
+    <string name="onboarding_point1_title">See what fills your storage</string>
+    <string name="onboarding_point1_body">A clear breakdown of photos, videos, apps, downloads and files.</string>
+    <string name="onboarding_point2_title">Find duplicates and look-alikes</string>
+    <string name="onboarding_point2_body">Exact copies are matched by content, similar shots by visual fingerprint.</string>
+    <string name="onboarding_point3_title">Clean safely</string>
+    <string name="onboarding_point3_body">Nothing is deleted without your confirmation, and photos go to the trash first.</string>
+    <string name="onboarding_privacy">Private by design: CLEORA has no internet access. Everything is analysed on this phone.</string>
+    <string name="onboarding_allow">Allow photo &amp; video access</string>
+    <string name="onboarding_not_now">Not now</string>
+
+    <!-- Viewer -->
+    <string name="viewer_missing_title">This item is gone</string>
+    <string name="viewer_missing_body">It was deleted or moved since the last scan.</string>
+    <string name="viewer_play">Play</string>
+    <string name="viewer_details">Details</string>
+    <string name="info_size">Size</string>
+    <string name="info_resolution">Resolution</string>
+    <string name="info_duration">Duration</string>
+    <string name="info_captured">Captured</string>
+    <string name="info_folder">Folder</string>
+    <string name="info_type">Type</string>
+</resources>

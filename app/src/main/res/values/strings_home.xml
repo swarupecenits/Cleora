@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_subtitle_updating">Updating your storage index…</string>
+    <string name="home_subtitle_last_scan">Last scan %s</string>
+    <string name="home_used">Used</string>
+    <string name="home_of_total">of %s</string>
+    <string name="home_available">Available</string>
+    <string name="home_used_percent">used</string>
+
+    <string name="home_permission_title">See what fills your storage</string>
+    <string name="home_permission_body">CLEORA needs access to your photos, videos and audio to measure storage and find duplicates. Everything is analysed on this phone and never uploaded.</string>
+    <string name="home_partial_title">Limited photo access</string>
+    <string name="home_partial_body">You shared only some photos and videos, so results cover just those items.</string>
+    <string name="home_partial_action">Allow all</string>
+    <string name="home_first_scan_title">Run your first scan</string>
+    <string name="home_first_scan_body">CLEORA will index your media, find exact duplicates and similar shots, and estimate what you can safely free. It takes a minute or two.</string>
+
+    <string name="scan_phase_preparing">Getting ready</string>
+    <string name="scan_phase_media">Indexing photos, videos and audio</string>
+    <string name="scan_phase_files">Checking other files</string>
+    <string name="scan_phase_duplicates">Finding exact duplicates</string>
+    <string name="scan_phase_similar">Comparing similar photos</string>
+    <string name="scan_phase_summary">Wrapping up</string>
+    <string name="scan_progress_counts">%1$s of %2$s</string>
+    <plurals name="scan_progress_files">
+        <item quantity="one">%s file checked</item>
+        <item quantity="other">%s files checked</item>
+    </plurals>
+    <string name="scan_done_title">Scan complete</string>
+    <string name="scan_done_body">%1$s can be freed · %2$s duplicate groups · %3$s similar groups</string>
+    <string name="scan_cancelled">Scan stopped. Everything indexed so far is kept.</string>
+    <string name="scan_failed">The scan didn\'t finish: %s</string>
+    <string name="action_ok">OK</string>
+
+    <string name="home_ready_to_free">Ready to free</string>
+    <string name="home_ready_to_free_hint">From duplicate copies, old screenshots and messaging junk. You review everything first.</string>
+    <string name="home_nothing_to_free">Nothing obvious to clean right now</string>
+    <string name="home_quick_clean">Quick Clean</string>
+    <string name="home_scan">Scan</string>
+
+    <string name="home_health">Storage health</string>
+    <string name="health_excellent">Excellent</string>
+    <string name="health_good">Good</string>
+    <string name="health_fair">Needs attention</string>
+    <string name="health_critical">Critical</string>
+    <string name="signal_low_space">Only %s free, less than 15%% of your storage</string>
+    <plurals name="signal_duplicates">
+        <item quantity="one">%1$s duplicate copy uses %2$s</item>
+        <item quantity="other">%1$s duplicate copies use %2$s</item>
+    </plurals>
+    <plurals name="signal_old_screenshots">
+        <item quantity="one">%1$s old screenshot (%2$s)</item>
+        <item quantity="other">%1$s old screenshots (%2$s)</item>
+    </plurals>
+    <string name="signal_messaging">%s of messaging statuses and sent media</string>
+    <plurals name="signal_large_videos">
+        <item quantity="one">%1$s large video older than a year (%2$s)</item>
+        <item quantity="other">%1$s large videos older than a year (%2$s)</item>
+    </plurals>
+    <string name="signal_stale_scan">Your last scan is over a week old</string>
+    <string name="signal_no_scan">Run a scan to check your storage health</string>
+    <string name="signal_all_good">Everything looks tidy. Nice work.</string>
+
+    <string name="home_swipe_title">SwipeClean</string>
+    <string name="home_swipe_body">Review your gallery one photo at a time. Swipe left to clear, right to keep. Nothing is deleted until you confirm.</string>
+    <string name="home_swipe_action">Start SwipeClean</string>
+
+    <string name="home_breakdown">Storage breakdown</string>
+    <string name="home_breakdown_hint">Downloads include every file in your Download folder.</string>
+    <string name="availability_needs_access">Tap to allow access</string>
+    <string name="availability_partial">Partial: only what CLEORA can see</string>
+    <string name="availability_estimated">Estimated: Android, app data and caches</string>
+
+    <string name="home_trend">Storage trend</string>
+    <string name="home_trend_up">%1$s more than on %2$s</string>
+    <string name="home_trend_down">%1$s less than on %2$s</string>
+    <string name="home_trend_flat">About the same as on %s</string>
+
+    <plurals name="home_indexed">
+        <item quantity="one">%s item indexed</item>
+        <item quantity="other">%s items indexed</item>
+    </plurals>
+    <string name="home_freed_total">Freed with CLEORA: %s</string>
+    <string name="home_in_trash">In system trash: %s</string>
+    <string name="home_history">Scan history</string>
+</resources>

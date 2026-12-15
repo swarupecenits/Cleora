@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings are backed up; the scan index is a cache and is rebuilt on the next scan. -->
+<full-backup-content>
+    <exclude
+        domain="database"
+        path="." />
+</full-backup-content>

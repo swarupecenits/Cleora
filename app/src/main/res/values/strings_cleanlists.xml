@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by the clean lists (media, large files, messaging) -->
+    <string name="clean_media_above">Above %s</string>
+    <string name="clean_media_sort_by">Sort by %s</string>
+    <string name="clean_media_sort_largest">Largest</string>
+    <string name="clean_media_sort_newest">Newest</string>
+    <string name="clean_media_sort_oldest">Oldest</string>
+    <string name="clean_media_sort_longest">Longest</string>
+    <string name="clean_media_sort_resolution">Resolution</string>
+    <string name="clean_media_deselect_all">Deselect all</string>
+    <string name="clean_media_select">Select</string>
+    <string name="clean_media_deselect">Deselect</string>
+    <string name="clean_media_select_item">Select %s</string>
+    <string name="clean_media_preview">Preview</string>
+    <string name="clean_media_updating">Updating…</string>
+    <string name="clean_media_rescan">Scan again</string>
+    <string name="clean_media_partial_title">Limited access</string>
+    <string name="clean_media_partial_body">You shared only some photos and videos, so this list covers just those.</string>
+    <string name="clean_media_partial_action">Allow all</string>
+
+    <!-- Large videos, screenshots, large images -->
+    <string name="clean_media_title_large_videos">Large videos</string>
+    <string name="clean_media_title_screenshots">Screenshots</string>
+    <string name="clean_media_title_large_images">Large images</string>
+    <plurals name="clean_media_summary_videos">
+        <item quantity="one">%1$s video above %2$s</item>
+        <item quantity="other">%1$s videos above %2$s</item>
+    </plurals>
+    <plurals name="clean_media_summary_screenshots">
+        <item quantity="one">%s screenshot</item>
+        <item quantity="other">%s screenshots</item>
+    </plurals>
+    <plurals name="clean_media_summary_images">
+        <item quantity="one">%1$s image above %2$s</item>
+        <item quantity="other">%1$s images above %2$s</item>
+    </plurals>
+    <string name="clean_media_indexing">Indexing your media…</string>
+    <string name="clean_media_loading_videos">Finding large videos…</string>
+    <string name="clean_media_loading_screenshots">Gathering your screenshots…</string>
+    <string name="clean_media_loading_images">Finding large images…</string>
+    <string name="clean_media_not_indexed_title">Nothing indexed yet</string>
+    <string name="clean_media_not_indexed_body">Run a scan so CLEORA can find large videos, screenshots and big photos on this phone.</string>
+    <string name="clean_media_no_access_videos_title">Allow access to your videos</string>
+    <string name="clean_media_no_access_photos_title">Allow access to your photos</string>
+    <string name="clean_media_no_access_videos_body">CLEORA needs access to your videos to find the ones taking the most space. Everything is analysed on this phone.</string>
+    <string name="clean_media_no_access_screenshots_body">CLEORA needs access to your photos to find your screenshots. Everything is analysed on this phone.</string>
+    <string name="clean_media_no_access_images_body">CLEORA needs access to your photos to find the largest ones. Everything is analysed on this phone.</string>
+    <string name="clean_media_empty_videos_title">No videos above %s</string>
+    <string name="clean_media_empty_videos_body">There are no videos this large on your phone right now.</string>
+    <string name="clean_media_empty_images_title">No images above %s</string>
+    <string name="clean_media_empty_images_body">There are no photos this large on your phone right now.</string>
+    <string name="clean_media_empty_try_smaller">Nothing this big right now. Try a smaller size above.</string>
+    <string name="clean_media_empty_screenshots_title">No screenshots</string>
+    <string name="clean_media_empty_screenshots_body">Screenshots you take will appear here, grouped by month.</string>
+    <string name="clean_media_storage_root">Internal storage</string>
+    <plurals name="clean_media_old_title">
+        <item quantity="one">Older than %s day</item>
+        <item quantity="other">Older than %s days</item>
+    </plurals>
+    <plurals name="clean_media_old_body">
+        <item quantity="one">%1$s screenshot · %2$s</item>
+        <item quantity="other">%1$s screenshots · %2$s</item>
+    </plurals>
+    <plurals name="clean_media_old_action">
+        <item quantity="one">Select older than %s day</item>
+        <item quantity="other">Select older than %s days</item>
+    </plurals>
+    <string name="clean_media_old_selected">Selected</string>
+    <string name="clean_media_old_none">None right now. Nice and tidy.</string>
+    <string name="clean_media_old_favorites_note">Favourites are never selected automatically.</string>
+    <plurals name="clean_media_section_summary">
+        <item quantity="one">%1$s screenshot · %2$s</item>
+        <item quantity="other">%1$s screenshots · %2$s</item>
+    </plurals>
+    <string name="clean_media_section_select_a11y">Select all from %s</string>
+    <string name="clean_media_section_deselect_a11y">Deselect all from %s</string>
+
+    <!-- Large files -->
+    <string name="clean_files_title">Large files</string>
+    <string name="clean_files_rescan">Scan again</string>
+    <string name="clean_files_loading">Finding large files…</string>
+    <plurals name="clean_files_summary">
+        <item quantity="one">%1$s file above %2$s</item>
+        <item quantity="other">%1$s files above %2$s</item>
+    </plurals>
+    <string name="clean_files_root">Internal storage</string>
+    <string name="clean_files_filter_all">All</string>
+    <string name="clean_files_filter_videos">Videos</string>
+    <string name="clean_files_filter_images">Images</string>
+    <string name="clean_files_filter_audio">Audio</string>
+    <string name="clean_files_filter_documents">Documents</string>
+    <string name="clean_files_filter_pdfs">PDFs</string>
+    <string name="clean_files_filter_archives">Archives</string>
+    <string name="clean_files_filter_apks">APKs</string>
+    <string name="clean_files_filter_other">Other</string>
+    <string name="clean_files_filter_count">%1$s · %2$s</string>
+    <string name="clean_files_sort_size">Size</string>
+    <string name="clean_files_sort_name">Name</string>
+    <string name="clean_files_sort_date">Date</string>
+    <string name="clean_files_access_title">See every large file</string>
+    <string name="clean_files_access_body">Without broader access, Android only shows CLEORA your photos, videos and audio. Documents, archives, APKs and other downloads stay hidden from this list.</string>
+    <string name="clean_files_full_access_action">Enable full file analysis</string>
+    <string name="clean_files_full_access_why">Android calls this “All files access”. CLEORA needs it to measure every file. Files are only read on this phone, never uploaded, and nothing is deleted without your confirmation.</string>
+    <string name="clean_files_add_folder_action">Add a folder</string>
+    <string name="clean_files_add_folder_hint">Or give CLEORA a single folder to analyse. It\'s indexed right after you pick it.</string>
+    <string name="clean_files_add_folder_hint_download">Or give CLEORA a single folder to analyse. Android doesn\'t allow picking the Download folder itself, so choose a folder inside it, like Download/Telegram.</string>
+    <string name="clean_files_folders_title">Folders you added</string>
+    <string name="clean_files_remove_folder_a11y">Remove access to %s</string>
+    <string name="clean_files_media_access_title">Allow photo, video and audio access</string>
+    <string name="clean_files_media_access_body">Large photos, videos and music are found through Android\'s media library.</string>
+    <string name="clean_files_empty_title">No files above %s</string>
+    <string name="clean_files_not_indexed_body">Run a scan so CLEORA can find the largest files on this phone.</string>
+    <string name="clean_files_empty_body">Try a smaller size or another type.</string>
+    <string name="clean_files_empty_limited_body">Only photos, videos and audio are visible right now. Enable full file analysis or add a folder to include documents, archives and APKs.</string>
+    <string name="clean_files_notice_added">Folder added. CLEORA is indexing it now.</string>
+    <string name="clean_files_notice_failed">That folder couldn\'t be added. Please try again.</string>
+    <string name="clean_files_notice_remove_failed">That folder couldn\'t be removed. Please try again.</string>
+    <string name="clean_files_notice_no_picker">This device doesn\'t have a folder picker.</string>
+    <string name="clean_files_notice_no_settings">Couldn\'t open Android settings. You can allow it in Settings › Apps › Special app access › All files access.</string>
+    <string name="clean_files_dismiss">Got it</string>
+
+    <!-- WhatsApp & junk -->
+    <string name="clean_msg_title">WhatsApp &amp; junk</string>
+    <string name="clean_msg_rescan">Scan again</string>
+    <string name="clean_msg_loading">Looking for messaging media…</string>
+    <plurals name="clean_msg_summary">
+        <item quantity="one">%s file in messaging apps</item>
+        <item quantity="other">%s files in messaging apps</item>
+    </plurals>
+    <plurals name="clean_msg_meta">
+        <item quantity="one">%1$s file · %2$s</item>
+        <item quantity="other">%1$s files · %2$s</item>
+    </plurals>
+    <string name="clean_msg_safe_summary">%s usually safe to delete</string>
+    <string name="clean_msg_safe_summary_hint">Statuses you\'ve viewed and cached profile photos.</string>
+    <string name="clean_msg_safe">Usually safe to delete</string>
+    <string name="clean_msg_review">Review before deleting</string>
+    <string name="clean_msg_open_group">Open</string>
+    <string name="clean_msg_detail_subtitle">%1$s · %2$s</string>
+    <string name="clean_msg_layout_grid">Show as grid</string>
+    <string name="clean_msg_layout_list">Show as list</string>
+    <string name="clean_msg_app_whatsapp" translatable="false">WhatsApp</string>
+    <string name="clean_msg_app_whatsapp_business" translatable="false">WhatsApp Business</string>
+    <string name="clean_msg_app_telegram" translatable="false">Telegram</string>
+    <string name="clean_msg_app_signal" translatable="false">Signal</string>
+    <string name="clean_msg_app_other">Other messaging apps</string>
+    <string name="clean_msg_group_statuses">Statuses</string>
+    <string name="clean_msg_group_sent">Sent media</string>
+    <string name="clean_msg_group_images">Images</string>
+    <string name="clean_msg_group_videos">Videos</string>
+    <string name="clean_msg_group_gifs">GIFs</string>
+    <string name="clean_msg_group_voice_notes">Voice notes</string>
+    <string name="clean_msg_group_video_notes">Video notes</string>
+    <string name="clean_msg_group_audio">Audio</string>
+    <string name="clean_msg_group_documents">Documents</string>
+    <string name="clean_msg_group_stickers">Stickers</string>
+    <string name="clean_msg_group_profile_photos">Profile photos</string>
+    <string name="clean_msg_group_other">Other files</string>
+    <string name="clean_msg_note_statuses">Copies of statuses you\'ve viewed. They\'re temporary, so removing them is usually safe.</string>
+    <string name="clean_msg_note_sent">Copies of photos, videos and files you sent. The originals usually stay in your gallery or folders, but check before deleting.</string>
+    <string name="clean_msg_note_profile_photos">Cached profile pictures of your contacts. The app downloads them again when it needs them.</string>
+    <string name="clean_msg_note_stickers">Stickers from your chats. Deleting them can remove stickers you saved, so review first.</string>
+    <string name="clean_msg_note_documents">Files shared in your chats. This may be the only copy on your phone, so review before deleting.</string>
+    <string name="clean_msg_note_audio">Voice notes and audio from your chats. This may be the only copy on your phone, so review before deleting.</string>
+    <string name="clean_msg_note_received">Media from your chats. This may be the only copy on your phone, so review before deleting.</string>
+    <string name="clean_msg_note_other">Other files from this app. Review them before deleting.</string>
+    <string name="clean_msg_media_access_title">Allow photo &amp; video access</string>
+    <string name="clean_msg_media_access_body">Most chat photos and videos are found through Android\'s media library.</string>
+    <string name="clean_msg_access_title">Include hidden folders</string>
+    <string name="clean_msg_access_body">WhatsApp keeps statuses (.Statuses) and copies of media you sent (Sent) in hidden folders that Android doesn\'t index. Give CLEORA access to the app\'s media folder to include them.</string>
+    <string name="clean_msg_picker_hint">The folder picker opens at the app\'s media folder. Tap “Use this folder”, then “Allow”.</string>
+    <string name="clean_msg_full_access_on">Full file access is on, so hidden statuses and sent media are already included.</string>
+    <string name="clean_msg_android_data_note">Chats, backups and caches inside Android/data are private to each app. Android doesn\'t let CLEORA or any other app read or clean them. Use the app\'s own storage settings for those.</string>
+    <string name="clean_msg_folders_title">Folders CLEORA can read</string>
+    <string name="clean_msg_app_granted">Hidden folders included</string>
+    <string name="clean_msg_app_not_granted">Hidden folders not included</string>
+    <string name="clean_msg_grant_app">Grant %s folder access</string>
+    <string name="clean_msg_empty_title">No messaging media found</string>
+    <string name="clean_msg_not_indexed_body">Run a scan so CLEORA can find photos, videos and files from WhatsApp, Telegram and Signal.</string>
+    <string name="clean_msg_empty_body">Photos, videos and files from WhatsApp, Telegram and Signal will appear here.</string>
+    <string name="clean_msg_group_empty_title">All clear</string>
+    <string name="clean_msg_group_empty_body">Nothing is left in this folder.</string>
+    <string name="clean_msg_notice_added">Folder added. CLEORA is indexing it now.</string>
+    <string name="clean_msg_notice_not_messaging">That folder isn\'t a WhatsApp or Telegram media folder, so it won\'t add messaging files. You can remove it below.</string>
+    <string name="clean_msg_notice_failed">That folder couldn\'t be added. Please try again.</string>
+    <string name="clean_msg_notice_remove_failed">That folder couldn\'t be removed. Please try again.</string>
+    <string name="clean_msg_notice_no_picker">This device doesn\'t have a folder picker.</string>
+    <string name="clean_msg_dismiss">Got it</string>
+</resources>
