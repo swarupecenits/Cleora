@@ -1,5 +1,5 @@
 # CLEORA
-
+![alt text](CLEORA-thumbnail.png)
 **Your Storage. Under Control.**
 
 CLEORA is a smart storage cleaner and manager for Android. It shows where your space goes, finds exact duplicates and
@@ -14,11 +14,12 @@ explicit confirmation.
 ## Features
 
 ### Home: storage overview
-- Total, used and available storage with a category ring: images, videos, audio, documents, apps, downloads, other
-  and system.
+- A device card that draws your phone filled with what occupies it, from system data at the base up through apps,
+  videos, images and the rest, alongside used and available space and a legend of the largest categories.
 - Each category shows its size, its share of the disk and where the number comes from: measured, partial, estimated,
   or "needs access".
-- Estimated recoverable space, a storage health score, the last scan time and a 90-day usage trend.
+- Estimated recoverable space with its biggest sources, a storage health score, the last scan time and a 90-day usage
+  trend.
 - Quick actions: Scan storage, Smart Cleanup and Start SwipeClean.
 
 ### Clean
@@ -56,6 +57,13 @@ explicit confirmation.
 - Excluded folders and file types.
 - Granted folders and access status.
 - Scan history, cleanup log and storage trends.
+
+### Motion
+- Opening a screen slides it over the current one, which drifts behind it. Going back reverses the motion. Both
+  screens stay opaque, so nothing flashes or ghosts mid-transition.
+- Tabs switch with a fade-through, and photos zoom in and out of the viewer.
+- Predictive back (Android 14+): the screen shrinks toward your finger and only leaves once you commit the gesture.
+- The bottom bar floats over the screens and slides away in step with them, so no screen is resized mid-animation.
 
 ## Safety and privacy
 - **Review before deleting.** Every deletion goes through one path:
@@ -135,6 +143,31 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 ```
 
 You can also open the folder in Android Studio and run the `app` configuration.
+
+### Release build
+Release builds are shrunk with R8 and signed with your own key, which never goes into git.
+
+1. Create a keystore once, outside the project. Keep the file and its password safe: every future update has to be
+   signed with the same key.
+   ```powershell
+   keytool -genkeypair -keystore "$env:USERPROFILE\.cleora\cleora-release.jks" -storetype PKCS12 `
+     -alias cleora -keyalg RSA -keysize 4096 -validity 10000
+   ```
+2. Add `keystore.properties` to the project root (it is git-ignored):
+   ```properties
+   storeFile=C:/Users/<you>/.cleora/cleora-release.jks
+   storePassword=<password>
+   keyAlias=cleora
+   keyPassword=<password>
+   ```
+3. Build:
+   ```powershell
+   .\gradlew.bat :app:assembleRelease    # app\build\outputs\apk\release\app-release.apk
+   ```
+
+Without `keystore.properties` the build still succeeds but produces `app-release-unsigned.apk`. Release builds feel
+noticeably smoother than debug builds, because Compose runs without debug instrumentation and ships with baseline
+profiles.
 
 ## Tests
 ```powershell

@@ -2,38 +2,45 @@ package com.swarupchanda.cleora.ui.navigation
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -63,6 +70,8 @@ import com.swarupchanda.cleora.feature.swipe.SwipeHomeScreen
 import com.swarupchanda.cleora.feature.swipe.SwipeReviewScreen
 import com.swarupchanda.cleora.feature.swipe.SwipeSessionScreen
 import com.swarupchanda.cleora.feature.viewer.MediaViewerScreen
+import com.swarupchanda.cleora.ui.components.LocalTabBarInset
+import com.swarupchanda.cleora.ui.theme.Motion
 import kotlin.reflect.KClass
 
 private data class TopLevel(
@@ -81,6 +90,12 @@ private val topLevels = listOf(
     TopLevel(SettingsRoute, SettingsRoute::class, R.string.nav_settings, R.drawable.ic_settings, R.drawable.ic_settings_fill),
 )
 
+/** True for the destinations reachable from the bottom bar. */
+internal fun NavDestination.isTopLevel(): Boolean = topLevels.any { hasRoute(it.routeClass) }
+
+/** Material 3 navigation bar height, excluding the system navigation inset. */
+private val TabBarHeight = 80.dp
+
 fun NavHostController.openTab(route: Any) {
     navigate(route) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
@@ -94,7 +109,6 @@ fun CleoraNavHost(showOnboarding: Boolean, onOnboardingDone: () -> Unit) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
-    val showBottomBar = topLevels.any { top -> destination?.hierarchy?.any { it.hasRoute(top.routeClass) } == true }
 
     val openMedia: (Long) -> Unit = { id -> nav.navigate(ViewerRoute(id)) }
     val openClean: (CleanDestination) -> Unit = { d ->
@@ -112,52 +126,27 @@ fun CleoraNavHost(showOnboarding: Boolean, onOnboardingDone: () -> Unit) {
         )
     }
 
-    Scaffold(
-        contentWindowInsets = WindowInsets(0.dp),
-        containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = {
-            AnimatedVisibility(
-                visible = showBottomBar,
-                enter = slideInVertically(tween(220)) { it } + fadeIn(tween(220)),
-                exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(180)),
-            ) {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest, tonalElevation = 0.dp) {
-                    topLevels.forEach { top ->
-                        val selected = destination?.hierarchy?.any { it.hasRoute(top.routeClass) } == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { nav.openTab(top.route) },
-                            icon = {
-                                Icon(
-                                    painterResource(if (selected) top.selectedIcon else top.icon),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(24.dp),
-                                )
-                            },
-                            label = { Text(stringResource(top.label), style = MaterialTheme.typography.labelMedium) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            ),
-                        )
-                    }
-                }
-            }
-        },
-    ) { padding ->
-        Box(
-            Modifier
-                .fillMaxSize()
-                .padding(bottom = if (showBottomBar) padding.calculateBottomPadding() else 0.dp),
-        ) {
+    val systemBottom = WindowInsets.systemBars.only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()
+    var measuredTabBar by remember { mutableStateOf(0.dp) }
+    val tabBarInset = if (measuredTabBar > 0.dp) measuredTabBar else TabBarHeight + systemBottom
+
+    // The bar floats over the screens instead of shrinking them, so no screen is resized mid-transition.
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+    ) {
+        CompositionLocalProvider(LocalTabBarInset provides tabBarInset) {
             NavHost(
                 navController = nav,
                 startDestination = if (showOnboarding) OnboardingRoute else HomeRoute,
-                enterTransition = { slideInHorizontally(tween(280)) { it / 6 } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(220)) },
-                popExitTransition = { slideOutHorizontally(tween(240)) { it / 6 } + fadeOut(tween(200)) },
+                modifier = Modifier.fillMaxSize(),
+                enterTransition = { navEnter() },
+                exitTransition = { navExit() },
+                popEnterTransition = { navPopEnter() },
+                popExitTransition = { navPopExit() },
+                predictivePopEnterTransition = { edge -> navPredictivePopEnter(edge) },
+                predictivePopExitTransition = { edge -> navPredictivePopExit(edge) },
             ) {
                 composable<OnboardingRoute> {
                     OnboardingScreen(
@@ -167,77 +156,150 @@ fun CleoraNavHost(showOnboarding: Boolean, onOnboardingDone: () -> Unit) {
                         },
                     )
                 }
-                composable<HomeRoute>(enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(150)) }) {
-                    HomeScreen(
-                        onOpenClean = openClean,
-                        onOpenSwipe = { nav.openTab(SwipeRoute) },
-                        onOpenFiles = { nav.openTab(FilesRoute) },
-                        onOpenHistory = { nav.navigate(HistoryRoute) },
-                    )
+                composable<HomeRoute> {
+                    TabFrame {
+                        HomeScreen(
+                            onOpenClean = openClean,
+                            onOpenSwipe = { nav.openTab(SwipeRoute) },
+                            onOpenFiles = { nav.openTab(FilesRoute) },
+                            onOpenHistory = { nav.navigate(HistoryRoute) },
+                        )
+                    }
                 }
-                composable<CleanRoute>(enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(150)) }) {
-                    CleanHubScreen(onOpen = openClean)
+                composable<CleanRoute> { TabFrame { CleanHubScreen(onOpen = openClean) } }
+                composable<SwipeRoute> {
+                    TabFrame {
+                        SwipeHomeScreen(
+                            onOpenSession = { id -> nav.navigate(SwipeSessionRoute(id)) },
+                            onReview = { id -> nav.navigate(SwipeReviewRoute(id)) },
+                        )
+                    }
                 }
-                composable<SwipeRoute>(enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(150)) }) {
-                    SwipeHomeScreen(
-                        onOpenSession = { id -> nav.navigate(SwipeSessionRoute(id)) },
-                        onReview = { id -> nav.navigate(SwipeReviewRoute(id)) },
-                    )
+                composable<FilesRoute> {
+                    TabFrame {
+                        FilesScreen(
+                            onOpenClean = openClean,
+                            onBrowse = { path -> nav.navigate(FileBrowserRoute(path)) },
+                            onOpenMedia = openMedia,
+                        )
+                    }
                 }
-                composable<FilesRoute>(enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(150)) }) {
-                    FilesScreen(
-                        onOpenClean = openClean,
-                        onBrowse = { path -> nav.navigate(FileBrowserRoute(path)) },
-                        onOpenMedia = openMedia,
-                    )
+                composable<SettingsRoute> {
+                    TabFrame {
+                        SettingsScreen(
+                            onOpenExclusions = { nav.navigate(ExclusionsRoute) },
+                            onOpenHistory = { nav.navigate(HistoryRoute) },
+                            onOpenAbout = { nav.navigate(AboutRoute) },
+                        )
+                    }
                 }
-                composable<SettingsRoute>(enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(150)) }) {
-                    SettingsScreen(
-                        onOpenExclusions = { nav.navigate(ExclusionsRoute) },
-                        onOpenHistory = { nav.navigate(HistoryRoute) },
-                        onOpenAbout = { nav.navigate(AboutRoute) },
-                    )
-                }
-                composable<DuplicatesRoute> { DuplicatesScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) }
-                composable<SimilarRoute> { SimilarScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) }
+                composable<DuplicatesRoute> { ScreenFrame { DuplicatesScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) } }
+                composable<SimilarRoute> { ScreenFrame { SimilarScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) } }
                 composable<MediaListRoute> { back ->
                     val type = runCatching { MediaListType.valueOf(back.toRoute<MediaListRoute>().type) }.getOrDefault(MediaListType.LARGE_VIDEOS)
-                    MediaListScreen(type = type, onBack = nav::popBackStack, onOpenMedia = openMedia)
+                    ScreenFrame { MediaListScreen(type = type, onBack = nav::popBackStack, onOpenMedia = openMedia) }
                 }
-                composable<LargeFilesRoute> { LargeFilesScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) }
-                composable<MessagingRoute> { MessagingScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) }
-                composable<SmartCleanupRoute> { SmartCleanupScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) }
+                composable<LargeFilesRoute> { ScreenFrame { LargeFilesScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) } }
+                composable<MessagingRoute> { ScreenFrame { MessagingScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) } }
+                composable<SmartCleanupRoute> { ScreenFrame { SmartCleanupScreen(onBack = nav::popBackStack, onOpenMedia = openMedia) } }
                 composable<SwipeSessionRoute> { back ->
                     val id = back.toRoute<SwipeSessionRoute>().sessionId
-                    SwipeSessionScreen(
-                        sessionId = id,
-                        onBack = nav::popBackStack,
-                        onReview = { sid -> nav.navigate(SwipeReviewRoute(sid)) },
-                        onOpenMedia = openMedia,
-                    )
+                    ScreenFrame {
+                        SwipeSessionScreen(
+                            sessionId = id,
+                            onBack = nav::popBackStack,
+                            onReview = { sid -> nav.navigate(SwipeReviewRoute(sid)) },
+                            onOpenMedia = openMedia,
+                        )
+                    }
                 }
                 composable<SwipeReviewRoute> { back ->
-                    SwipeReviewScreen(sessionId = back.toRoute<SwipeReviewRoute>().sessionId, onBack = nav::popBackStack, onOpenMedia = openMedia)
+                    val id = back.toRoute<SwipeReviewRoute>().sessionId
+                    ScreenFrame { SwipeReviewScreen(sessionId = id, onBack = nav::popBackStack, onOpenMedia = openMedia) }
                 }
-                composable<ViewerRoute> { back -> MediaViewerScreen(mediaId = back.toRoute<ViewerRoute>().mediaId, onBack = nav::popBackStack) }
+                composable<ViewerRoute> { back ->
+                    val id = back.toRoute<ViewerRoute>().mediaId
+                    ScreenFrame(edgeShadow = false) { MediaViewerScreen(mediaId = id, onBack = nav::popBackStack) }
+                }
                 composable<FileBrowserRoute> { back ->
-                    FileBrowserScreen(
-                        path = back.toRoute<FileBrowserRoute>().path,
-                        onBack = nav::popBackStack,
-                        onOpenFolder = { path -> nav.navigate(FileBrowserRoute(path)) },
-                    )
+                    val path = back.toRoute<FileBrowserRoute>().path
+                    ScreenFrame {
+                        FileBrowserScreen(
+                            path = path,
+                            onBack = nav::popBackStack,
+                            onOpenFolder = { next -> nav.navigate(FileBrowserRoute(next)) },
+                        )
+                    }
                 }
-                composable<ExclusionsRoute> { ExclusionsScreen(onBack = nav::popBackStack) }
-                composable<HistoryRoute> { HistoryScreen(onBack = nav::popBackStack) }
-                composable<AboutRoute> { AboutScreen(onBack = nav::popBackStack) }
+                composable<ExclusionsRoute> { ScreenFrame { ExclusionsScreen(onBack = nav::popBackStack) } }
+                composable<HistoryRoute> { ScreenFrame { HistoryScreen(onBack = nav::popBackStack) } }
+                composable<AboutRoute> { ScreenFrame { AboutScreen(onBack = nav::popBackStack) } }
             }
-            if (showBottomBar) {
-                // Tab content scrolls under the transparent status bar; this keeps the clock and icons readable.
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .windowInsetsTopHeight(WindowInsets.statusBars)
-                        .background(MaterialTheme.colorScheme.background.copy(alpha = 0.94f)),
+        }
+        CleoraTabBar(
+            visible = destination?.isTopLevel(),
+            initiallyVisible = !showOnboarding,
+            destination = destination,
+            onSelect = nav::openTab,
+            onMeasured = { measuredTabBar = it },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+}
+
+/** Last top-level route shown, kept so the bar keeps its highlight while it slides away under a pushed screen. */
+private class LastTab(var routeClass: KClass<*>)
+
+@Composable
+private fun CleoraTabBar(
+    visible: Boolean?,
+    initiallyVisible: Boolean,
+    destination: NavDestination?,
+    onSelect: (Any) -> Unit,
+    onMeasured: (Dp) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shown = remember { Animatable(if (initiallyVisible) 1f else 0f) }
+    LaunchedEffect(visible) {
+        if (visible == null) return@LaunchedEffect
+        // Paced with the screen transition: hides with the push, returns with the pop.
+        shown.animateTo(
+            targetValue = if (visible) 1f else 0f,
+            animationSpec = tween(if (visible) NavMotion.POP else NavMotion.PUSH, easing = Motion.Emphasized),
+        )
+    }
+    val lastTab = remember { LastTab(HomeRoute::class) }
+    topLevels.firstOrNull { destination?.hasRoute(it.routeClass) == true }?.let { lastTab.routeClass = it.routeClass }
+    val onScreen by remember { derivedStateOf { shown.value > 0f } }
+    if (visible != true && !onScreen) return
+
+    val density = LocalDensity.current
+    Column(
+        modifier
+            .fillMaxWidth()
+            .onSizeChanged { with(density) { onMeasured(it.height.toDp()) } }
+            .graphicsLayer { translationY = size.height * (1f - shown.value) },
+    ) {
+        HorizontalDivider(thickness = Dp.Hairline, color = MaterialTheme.colorScheme.outlineVariant)
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest, tonalElevation = 0.dp) {
+            topLevels.forEach { top ->
+                val selected = top.routeClass == lastTab.routeClass
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { onSelect(top.route) },
+                    icon = {
+                        Icon(
+                            painterResource(if (selected) top.selectedIcon else top.icon),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    },
+                    label = { Text(stringResource(top.label), style = MaterialTheme.typography.labelMedium) },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                    ),
                 )
             }
         }

@@ -80,6 +80,7 @@ import com.swarupchanda.cleora.ui.components.EmptyState
 import com.swarupchanda.cleora.ui.components.IconBadge
 import com.swarupchanda.cleora.ui.components.InfoBanner
 import com.swarupchanda.cleora.ui.components.LoadingState
+import com.swarupchanda.cleora.ui.components.LocalTabBarInset
 import com.swarupchanda.cleora.ui.components.Pill
 import com.swarupchanda.cleora.ui.components.SectionHeader
 import com.swarupchanda.cleora.ui.components.SurfaceDivider
@@ -216,7 +217,7 @@ fun SettingsScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl),
+        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl + LocalTabBarInset.current),
         verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {
         item(key = "title") {

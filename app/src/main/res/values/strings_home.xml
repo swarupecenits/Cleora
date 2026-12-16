@@ -3,9 +3,12 @@
     <string name="home_subtitle_updating">Updating your storage index…</string>
     <string name="home_subtitle_last_scan">Last scan %s</string>
     <string name="home_used">Used</string>
-    <string name="home_of_total">of %s</string>
     <string name="home_available">Available</string>
-    <string name="home_used_percent">used</string>
+    <string name="home_storage_used">of storage used</string>
+    <string name="home_device_fallback">This phone</string>
+    <string name="home_device_subtitle">Internal storage · %s</string>
+    <string name="home_device_subtitle_loading">Reading storage…</string>
+    <string name="home_device_a11y">%1$s of %2$s used, %3$s available</string>
 
     <string name="home_permission_title">See what fills your storage</string>
     <string name="home_permission_body">CLEORA needs access to your photos, videos and audio to measure storage and find duplicates. Everything is analysed on this phone and never uploaded.</string>
@@ -33,7 +36,7 @@
     <string name="action_ok">OK</string>
 
     <string name="home_ready_to_free">Ready to free</string>
-    <string name="home_ready_to_free_hint">From duplicate copies, old screenshots and messaging junk. You review everything first.</string>
+    <string name="home_ready_to_free_hint">You review every file before anything is deleted.</string>
     <string name="home_nothing_to_free">Nothing obvious to clean right now</string>
     <string name="home_quick_clean">Quick Clean</string>
     <string name="home_scan">Scan</string>

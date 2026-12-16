@@ -74,6 +74,7 @@ import com.swarupchanda.cleora.ui.components.CleoraProgressBar
 import com.swarupchanda.cleora.ui.components.DangerButton
 import com.swarupchanda.cleora.ui.components.IconBadge
 import com.swarupchanda.cleora.ui.components.InfoBanner
+import com.swarupchanda.cleora.ui.components.LocalTabBarInset
 import com.swarupchanda.cleora.ui.components.PrimaryButton
 import com.swarupchanda.cleora.ui.components.SectionHeader
 import com.swarupchanda.cleora.ui.components.SurfaceDivider
@@ -195,7 +196,7 @@ fun SwipeHomeScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl),
+        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl + LocalTabBarInset.current),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
         item(key = "header") { SwipeHeader() }

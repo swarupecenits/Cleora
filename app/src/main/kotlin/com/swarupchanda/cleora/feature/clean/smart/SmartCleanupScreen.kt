@@ -504,7 +504,7 @@ private fun ReviewItemsSheet(
 }
 
 @Composable
-private fun RecommendationType.title(): String = stringResource(
+internal fun RecommendationType.title(): String = stringResource(
     when (this) {
         RecommendationType.DUPLICATES -> R.string.clean_smart_type_duplicates
         RecommendationType.OLD_SCREENSHOTS -> R.string.clean_smart_type_old_screenshots

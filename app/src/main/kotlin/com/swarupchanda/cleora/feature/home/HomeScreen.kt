@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -51,20 +52,25 @@ import com.swarupchanda.cleora.data.repository.StorageOverview
 import com.swarupchanda.cleora.data.scan.ScanTrigger
 import com.swarupchanda.cleora.domain.model.Availability
 import com.swarupchanda.cleora.domain.model.CategoryUsage
+import com.swarupchanda.cleora.domain.model.Confidence
 import com.swarupchanda.cleora.domain.model.HealthLevel
 import com.swarupchanda.cleora.domain.model.HealthSignal
 import com.swarupchanda.cleora.domain.model.HealthSignalType
+import com.swarupchanda.cleora.domain.model.Recommendation
+import com.swarupchanda.cleora.domain.model.RecommendationType
 import com.swarupchanda.cleora.domain.model.ScanPhase
 import com.swarupchanda.cleora.domain.model.ScanProgress
 import com.swarupchanda.cleora.domain.model.ScanState
 import com.swarupchanda.cleora.domain.model.StorageCategory
 import com.swarupchanda.cleora.domain.model.StorageSnapshot
 import com.swarupchanda.cleora.feature.clean.CleanDestination
+import com.swarupchanda.cleora.feature.clean.smart.title
 import com.swarupchanda.cleora.ui.components.BannerTone
 import com.swarupchanda.cleora.ui.components.CleoraCard
 import com.swarupchanda.cleora.ui.components.CleoraProgressBar
 import com.swarupchanda.cleora.ui.components.IconBadge
 import com.swarupchanda.cleora.ui.components.InfoBanner
+import com.swarupchanda.cleora.ui.components.LocalTabBarInset
 import com.swarupchanda.cleora.ui.components.Pill
 import com.swarupchanda.cleora.ui.components.PrimaryButton
 import com.swarupchanda.cleora.ui.components.RingSegment
@@ -72,7 +78,6 @@ import com.swarupchanda.cleora.ui.components.SectionHeader
 import com.swarupchanda.cleora.ui.components.SegmentedBar
 import com.swarupchanda.cleora.ui.components.Sparkline
 import com.swarupchanda.cleora.ui.components.StorageRing
-import com.swarupchanda.cleora.ui.components.SurfaceDivider
 import com.swarupchanda.cleora.ui.components.TonalButton
 import com.swarupchanda.cleora.ui.components.color
 import com.swarupchanda.cleora.ui.components.formatBytes
@@ -109,7 +114,7 @@ fun HomeScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl),
+        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl + LocalTabBarInset.current),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
         item(key = "header") {
@@ -118,13 +123,14 @@ fun HomeScreen(
                 updating = scan is ScanState.Running && trigger == ScanTrigger.AUTO,
             )
         }
-        item(key = "hero") { StorageHeroCard(overview) }
+        item(key = "hero") { DeviceStorageCard(overview) }
         item(key = "scan") {
             ScanSection(
                 scan = scan,
                 trigger = trigger,
                 access = access,
-                hasScanned = overview?.lastScanMillis != null,
+                // Unknown until the overview loads; showing the first-scan card meanwhile would flash it on every launch.
+                hasScanned = overview?.let { it.lastScanMillis != null },
                 onScan = viewModel::startScan,
                 onCancel = viewModel::cancelScan,
                 onDismiss = viewModel::dismissScanResult,
@@ -134,8 +140,8 @@ fun HomeScreen(
         if (access.hasAnyVisualMedia) {
             item(key = "quick") {
                 QuickCleanCard(
+                    recommendations = overview?.recommendations,
                     recoverable = overview?.recoverableBytes ?: 0L,
-                    ready = overview?.recommendations != null,
                     scanning = manualScanRunning,
                     onQuickClean = { onOpenClean(CleanDestination.SMART_CLEANUP) },
                     onScan = viewModel::startScan,
@@ -211,74 +217,11 @@ private fun HomeHeader(lastScan: Long?, updating: Boolean) {
 }
 
 @Composable
-private fun StorageHeroCard(overview: StorageOverview?) {
-    CleoraCard(modifier = Modifier.fillMaxWidth()) {
-        val volume = overview?.volume
-        if (overview == null || volume == null) {
-            Box(Modifier.fillMaxWidth().height(180.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(strokeWidth = 3.dp)
-            }
-            return@CleoraCard
-        }
-        val segments = overview.categories
-            .filter { it.bytes > 0 }
-            .map { RingSegment((it.bytes.toDouble() / volume.totalBytes).toFloat(), it.category.color()) }
-        val percent = (volume.usedFraction * 100).roundToInt()
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val wide = maxWidth >= 320.dp
-            val ring: @Composable (Modifier) -> Unit = { m ->
-                StorageRing(segments = segments, modifier = m) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("$percent%", style = MaterialTheme.typography.headlineMedium.tabular())
-                        Text(
-                            stringResource(R.string.home_used_percent),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-            if (wide) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    ring(Modifier.size(156.dp))
-                    Spacer(Modifier.width(Spacing.xxl))
-                    VolumeStats(volume.usedBytes, volume.freeBytes, volume.totalBytes, Modifier.weight(1f))
-                }
-            } else {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    ring(Modifier.size(172.dp))
-                    Spacer(Modifier.height(Spacing.xl))
-                    VolumeStats(volume.usedBytes, volume.freeBytes, volume.totalBytes, Modifier.fillMaxWidth())
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun VolumeStats(used: Long, free: Long, total: Long, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(stringResource(R.string.home_used), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(formatBytes(used), style = MaterialTheme.typography.headlineMedium.tabular())
-        Text(
-            stringResource(R.string.home_of_total, formatBytes(total)),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(Spacing.md))
-        SurfaceDivider()
-        Spacer(Modifier.height(Spacing.md))
-        Text(stringResource(R.string.home_available), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(formatBytes(free), style = MaterialTheme.typography.titleLarge.tabular(), color = CleoraThemeColors.current.success)
-    }
-}
-
-@Composable
 private fun ScanSection(
     scan: ScanState,
     trigger: ScanTrigger,
     access: AccessState,
-    hasScanned: Boolean,
+    hasScanned: Boolean?,
     onScan: () -> Unit,
     onCancel: () -> Unit,
     onDismiss: () -> Unit,
@@ -311,7 +254,7 @@ private fun ScanSection(
                 actionLabel = stringResource(R.string.action_retry),
                 onAction = onScan,
             )
-            !hasScanned && scan !is ScanState.Running -> FirstScanCard(onScan)
+            hasScanned == false && scan !is ScanState.Running -> FirstScanCard(onScan)
         }
         if (access.visualPartial) {
             InfoBanner(
@@ -400,11 +343,29 @@ private fun ScanProgressCard(progress: ScanProgress, onCancel: () -> Unit) {
 }
 
 @Composable
-private fun QuickCleanCard(recoverable: Long, ready: Boolean, scanning: Boolean, onQuickClean: () -> Unit, onScan: () -> Unit) {
+private fun QuickCleanCard(
+    recommendations: List<Recommendation>?,
+    recoverable: Long,
+    scanning: Boolean,
+    onQuickClean: () -> Unit,
+    onScan: () -> Unit,
+) {
+    val ready = recommendations != null
     CleoraCard(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.home_ready_to_free), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (ready && recoverable > 0) {
             Text(formatBytes(recoverable), style = MaterialTheme.typography.displaySmall.tabular(), color = MaterialTheme.colorScheme.primary)
+            val sources = recommendations.orEmpty()
+                .filter { it.confidence == Confidence.HIGH && it.bytes > 0 }
+                .sortedByDescending { it.bytes }
+                .take(3)
+            if (sources.isNotEmpty()) {
+                Spacer(Modifier.height(Spacing.md))
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    sources.forEach { SourceRow(it) }
+                }
+                Spacer(Modifier.height(Spacing.md))
+            }
             Text(stringResource(R.string.home_ready_to_free_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             Text(
@@ -429,6 +390,38 @@ private fun QuickCleanCard(recoverable: Long, ready: Boolean, scanning: Boolean,
                 modifier = Modifier.weight(1f),
             )
         }
+    }
+}
+
+@Composable
+private fun SourceRow(recommendation: Recommendation) {
+    val colors = CleoraThemeColors.current
+    val tint = when (recommendation.type) {
+        RecommendationType.DUPLICATES -> colors.images
+        RecommendationType.SIMILAR_PHOTOS -> colors.audio
+        RecommendationType.OLD_SCREENSHOTS -> colors.downloads
+        RecommendationType.MESSAGING_STATUSES, RecommendationType.MESSAGING_SENT -> colors.apps
+        RecommendationType.INSTALLER_FILES -> colors.documents
+        RecommendationType.LARGE_OLD_VIDEOS -> colors.videos
+        RecommendationType.OLD_DOWNLOADS -> colors.other
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier
+                .size(8.dp)
+                .clip(CircleShape)
+                .background(tint),
+        )
+        Spacer(Modifier.width(Spacing.sm))
+        Text(
+            recommendation.type.title(),
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Spacer(Modifier.width(Spacing.sm))
+        Text(formatBytes(recommendation.bytes), style = MaterialTheme.typography.labelLarge.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -578,7 +571,13 @@ private fun CategoryRow(usage: CategoryUsage, total: Long, onClick: () -> Unit) 
             .padding(horizontal = Spacing.xl, vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconBadge(usage.category.icon, usage.category.color(), size = 40.dp, iconSize = 20.dp)
+        IconBadge(
+            usage.category.icon,
+            // System's chart colour is deliberately muted; the icon needs a readable tint.
+            if (usage.category == StorageCategory.SYSTEM) MaterialTheme.colorScheme.onSurfaceVariant else usage.category.color(),
+            size = 40.dp,
+            iconSize = 20.dp,
+        )
         Spacer(Modifier.width(Spacing.md))
         Column(Modifier.weight(1f)) {
             Text(usage.category.label(), style = MaterialTheme.typography.titleSmall)

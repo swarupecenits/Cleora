@@ -75,6 +75,7 @@ import com.swarupchanda.cleora.ui.components.EmptyState
 import com.swarupchanda.cleora.ui.components.FileRow
 import com.swarupchanda.cleora.ui.components.IconBadge
 import com.swarupchanda.cleora.ui.components.LoadingState
+import com.swarupchanda.cleora.ui.components.LocalTabBarInset
 import com.swarupchanda.cleora.ui.components.PrimaryButton
 import com.swarupchanda.cleora.ui.components.SectionHeader
 import com.swarupchanda.cleora.ui.components.SelectionBar
@@ -125,7 +126,7 @@ fun FilesScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl),
+        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = topInset + Spacing.md, bottom = Spacing.xxl + LocalTabBarInset.current),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
         item(key = "header") {

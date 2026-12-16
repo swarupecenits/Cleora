@@ -43,6 +43,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,6 +65,12 @@ import com.swarupchanda.cleora.ui.theme.Spacing
 @Composable
 fun cardColor(): Color =
     if (CleoraThemeColors.current.isDark) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surfaceContainerLowest
+
+/**
+ * Height of the navigation bar floating over the top-level screens. Their scrolling content pads its end by
+ * this much so the last item clears the bar.
+ */
+val LocalTabBarInset = staticCompositionLocalOf { 0.dp }
 
 /** The standard rounded card: soft shadow in light mode, hairline border in dark mode. */
 @Composable

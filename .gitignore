@@ -11,4 +11,6 @@
 .cxx/
 *.keystore
 *.jks
+keystore.properties
 credentials.json
+/dist/
